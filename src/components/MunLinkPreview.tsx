@@ -5,13 +5,13 @@ export function MunLinkPreview() {
     <div className="browser-frame" aria-label="Screenshot preview of the MunLink demo">
       <div className="browser-bar">
         <div className="browser-dots"><i /><i /><i /></div>
-        <span>munlink-web-9s3r.onrender.com</span>
+        <span>munlink-zambales-of1v.onrender.com</span>
         <ShieldCheck size={15} />
       </div>
       <img
         className="munlink-screenshot"
-        src="/images/munlink-homepage.jpg"
-        alt="MunLink demo homepage showing its Zambales municipal-services interface"
+        src="/images/munlink-zambales-homepage.jpg"
+        alt="MunLink Zambales homepage offering document requests, benefit programs, problem reports, and a community marketplace"
         width="1881"
         height="946"
         loading="lazy"

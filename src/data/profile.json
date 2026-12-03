@@ -37,9 +37,10 @@
     "name": "MunLink",
     "role": "Developer / Maintainer",
     "status": "Active personal project; originated in CSE 2",
-    "demo": "https://munlink-web-9s3r.onrender.com/",
+    "demo": "https://munlink-zambales-of1v.onrender.com/",
+    "adminDemo": "https://munlink-zambales-admin.onrender.com/",
     "repository": "https://github.com/itszoriel/Munlink-reg-3",
-    "stack": ["React", "TypeScript", "Vite", "Tailwind CSS", "Python", "Flask", "SQLAlchemy", "PostgreSQL", "JWT", "Turborepo"],
+    "stack": ["React", "TypeScript", "Vite", "Tailwind CSS", "Python", "Flask", "SQLAlchemy", "PostgreSQL", "JWT", "pytest", "Turborepo"],
     "resumeBullets": [
       "Built resident and administrative React applications with Flask and PostgreSQL, connecting frontend, API, and database workflows.",
       "Implemented document requests, payments, and QR-verified PDF release, enabling an end-to-end request-to-claim workflow.",

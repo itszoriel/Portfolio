@@ -9,14 +9,14 @@ import { SectionHeading } from '../components/SectionHeading'
 import { SocialLink } from '../components/SocialLink'
 
 const munlinkFeatures = [
-  'Resident and administrative applications',
-  'Zambales-scoped content and permissions',
-  'Document, payment, and claim workflows',
+  'Resident web app and separate staff portal',
+  'Scoped to the 13 municipalities of Zambales',
+  'Identity verification with ID and selfie review',
+  'Document requests, payments, and claim tracking',
   'PDF generation and QR verification',
-  'Programs, announcements, and issue reports',
-  'Marketplace and notification workflows',
-  'Role and permission controls',
-  'Audited sensitive-file access',
+  'Benefit programs, announcements, and problem reports',
+  'Community marketplace and email/SMS notifications',
+  'Private ID storage with logged, role-scoped access',
 ]
 
 const projectStack = profile.project.stack
@@ -150,7 +150,7 @@ export function HomePage() {
 
           <div className="project-detail-grid">
             <Reveal className="project-story">
-              <p className="project-lede">An independent civic-technology project exploring how common municipal services could be brought together in a digital platform.</p>
+              <p className="project-lede">An independent civic-technology project that lets Zambales residents request documents, apply for programs, and report problems online, with a separate portal for local-government staff.</p>
               <p>MunLink began as a three-person CSE 2 project during my third year. I handled development while my teammates supported testing and debugging. After the course, I continued maintaining and expanding it as a personal project, using AI assistance, documentation, and developer communities for implementation and validation.</p>
               <div className="project-actions">
                 <a className="button primary-button" href={projectUrl} target="_blank" rel="noreferrer">Open demo <ArrowUpRight size={17} /></a>
@@ -169,7 +169,7 @@ export function HomePage() {
 
           <Reveal className="disclaimer">
             <span>Project context</span>
-            <p>The current demo is scoped to Zambales, with Region 3 location data retained only for possible future expansion. MunLink is an independent learning project, not an official government service or an LGU deployment.</p>
+            <p>The current demo is scoped to the 13 municipalities of Zambales, with Region 3 location data retained only for possible future expansion. MunLink is an independent learning project, not an official government service or an LGU deployment.</p>
           </Reveal>
         </section>
 

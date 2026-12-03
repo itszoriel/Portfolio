@@ -7,6 +7,7 @@ export const homeTitle = `${personName} | Computer Science Student & Portfolio`
 export const homeDescription = `Portfolio of ${personName}, a Computer Science student exploring software development, cybersecurity, data, cloud, and AI.`
 
 export const projectUrl = profile.project.demo
+export const projectAdminUrl = profile.project.adminDemo
 export const resumeUrl = '/resumes/Paul-John-Antigo-ATS-Resume.pdf'
 export const phResumeUrl = '/resumes/Paul-John-Antigo-PH-Resume.pdf'
 export const cvUrl = '/resumes/Paul-John-Antigo-CV.pdf'

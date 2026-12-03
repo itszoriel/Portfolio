@@ -5,45 +5,48 @@ import { Footer } from '../components/Footer'
 import { MunLinkPreview } from '../components/MunLinkPreview'
 import { PageMetadata } from '../components/PageMetadata'
 import { Reveal } from '../components/Reveal'
-import { personName, projectUrl, siteUrl } from '../content'
+import { personName, projectAdminUrl, projectUrl, siteUrl } from '../content'
 
 const evolution = [
   ['Academic origin', 'MunLink started during my third year as a CSE 2 project with a three-person team.'],
   ['Continued as a personal project', 'After the course, I kept maintaining and expanding MunLink, refining existing workflows and adding features.'],
-  ['Ongoing learning project', 'I continue refining existing functionality and experimenting with useful ideas as I learn.'],
+  ['Redesign and ongoing learning', 'I recently redesigned the resident site and staff portal for clarity, and I continue refining workflows and testing as I learn.'],
 ] as const
 
 const featureGroups = [
   {
     title: 'Resident experience',
     items: [
-      'Account registration, authentication, and resident verification',
-      'Document requests, generated PDFs, QR verification, and claim workflows',
-      'Benefit-program applications and problem-report status tracking',
+      'Account registration with a valid ID and selfie for identity verification',
+      'Document and certificate requests with status tracking, generated PDFs, QR verification, and claim workflows',
+      'Benefit-program applications with eligibility information',
+      'Problem reports for road, water, waste, and safety issues with response tracking',
       'Barangay, municipal, and provincial announcements',
-      'Buy, sell, donate, and lend marketplace workflows',
-      'Notifications, profiles, and preference management',
+      'Sell, lend, and give-away marketplace for verified residents',
+      'Email and SMS notifications, profiles, and preference management',
     ],
   },
   {
     title: 'Administration',
     items: [
-      'Resident verification and document processing',
+      'Separate staff portal with its own sign-in for each office level',
+      'Resident ID and selfie review, and document request processing',
       'Marketplace moderation and problem-report management',
       'Benefit-program and scoped announcement management',
       'Reporting and analytics views',
       'Barangay, municipal, provincial, and super-admin workflows',
-      'Administrative account management and super-admin email 2FA',
+      'Admin account management and audit-log review, with super-admin email 2FA',
     ],
   },
   {
     title: 'Privacy-oriented controls',
     items: [
+      'Resident IDs and selfies kept in private storage',
+      'Only authorized staff of the resident\'s own municipality can view them',
+      'Every view of sensitive files is logged, in line with the Data Privacy Act of 2012',
       'JWT authentication and bcrypt password hashing',
       'Role, permission, and location-based authorization',
-      'Rate limiting and audit logging',
-      'Restricted access to resident ID and selfie images',
-      'Watermarks that add accountability to sensitive-image viewing',
+      'Rate limiting, audit logging, and watermarks on sensitive-image viewing',
       'Configurable retention cleanup for stored files',
     ],
   },
@@ -67,7 +70,7 @@ const stackGroups = [
   ['Backend', ['Python', 'Flask', 'SQLAlchemy', 'REST APIs']],
   ['Database', ['PostgreSQL', 'Database migrations']],
   ['Authentication and security', ['JWT', 'bcrypt', 'Role and permission controls', 'Rate limiting']],
-  ['Architecture and tooling', ['Turborepo', 'Git', 'GitHub']],
+  ['Architecture and tooling', ['Turborepo', 'Git', 'GitHub', 'pytest']],
 ] as const
 
 const challenges = [
@@ -89,6 +92,7 @@ const challenges = [
 ] as const
 
 const testing = [
+  'Automated API tests (pytest)',
   'Manual functional testing',
   'Role-based access testing',
   'API request and response testing',
@@ -119,8 +123,8 @@ export function MunLinkCaseStudy() {
         title={`MunLink Full-Stack Case Study | ${personName}`}
         description={munlinkDescription}
         path="/work/munlink"
-        image="/images/munlink-homepage.jpg"
-        imageAlt="MunLink demo homepage showing its Zambales municipal-services interface"
+        image="/images/munlink-zambales-homepage.jpg"
+        imageAlt="MunLink Zambales homepage offering document requests, benefit programs, problem reports, and a community marketplace"
         imageWidth={1881}
         imageHeight={946}
         type="article"
@@ -233,7 +237,7 @@ export function MunLinkCaseStudy() {
         <section className="case-section two-column-case testing-section">
           <Reveal className="case-index"><span>09</span><h2>Testing</h2></Reveal>
           <Reveal className="case-body">
-            <p>I tested features manually across roles, browsers, API interactions, database records, responsive layouts, and complete workflows. During the original academic project, my two teammates also helped with testing and debugging, and we demonstrated MunLink to our professor and classmates.</p>
+            <p>The API has an automated pytest suite covering authorization, location scoping, private file storage, resident ID privacy, and PDF generation. I also test features manually across roles, browsers, API interactions, database records, responsive layouts, and complete workflows. During the original academic project, my two teammates also helped with testing and debugging, and we demonstrated MunLink to our professor and classmates.</p>
             <div className="testing-list">{testing.map((item) => <span key={item}><Check size={14} />{item}</span>)}</div>
           </Reveal>
         </section>
@@ -264,6 +268,7 @@ export function MunLinkCaseStudy() {
           </Reveal>
           <Reveal className="case-status-actions">
             <a className="button light-button" href={projectUrl} target="_blank" rel="noreferrer">Open live demo <ArrowUpRight size={17} /></a>
+            <a className="button light-button" href={projectAdminUrl} target="_blank" rel="noreferrer">Open staff portal <ArrowUpRight size={17} /></a>
           </Reveal>
         </section>
       </main>
