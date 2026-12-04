@@ -7,6 +7,7 @@ import { Reveal } from '../components/Reveal'
 import { ResumePicker } from '../components/ResumePicker'
 import { SectionHeading } from '../components/SectionHeading'
 import { SocialLink } from '../components/SocialLink'
+import { RoleViews } from './EvidencePage'
 
 const munlinkFeatures = [
   'Resident web app and separate staff portal',
@@ -30,6 +31,7 @@ export function HomePage() {
         path="/"
       />
       <main id="main-content">
+        <RoleViews />
         <section className="hero" id="top">
           <div className="hero-copy">
             <Reveal className="hero-kicker">
@@ -129,6 +131,7 @@ export function HomePage() {
               <Reveal className="skill-group" key={group.title}>
                 <div className="skill-group-heading"><span>0{index + 1}</span><h3>{group.title}</h3></div>
                 <div className="skill-tags">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
+                <Link className="skill-evidence-link" to={group.title.includes('analytics') ? '/roles/data-and-analytics' : group.title.includes('Research') ? '/#about' : '/roles/application-development'}>Explore related evidence ↗</Link>
               </Reveal>
             ))}
           </div>

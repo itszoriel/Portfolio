@@ -1,7 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
+  "functions": {
+    "api/workspace.mjs": {
+      "includeFiles": "{server/**,public/images/paul-john-antigo.jpg,dist/index.html}",
+      "maxDuration": 60
+    }
+  },
+  "headers": [
+    { "source": "/admin/:path*", "headers": [{ "key": "Cache-Control", "value": "private, no-store" }, { "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }, { "key": "X-Frame-Options", "value": "SAMEORIGIN" }] }
+  ],
   "rewrites": [
+    { "source": "/admin/:path*", "destination": "/api/workspace?action=page&path=:path*" },
+    { "source": "/roles/:path*", "destination": "/index.html" },
+    { "source": "/work/application-workspace", "destination": "/index.html" },
     {
       "source": "/work/munlink",
       "destination": "/index.html"

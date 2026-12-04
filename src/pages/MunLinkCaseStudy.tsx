@@ -207,6 +207,7 @@ export function MunLinkCaseStudy() {
           <Reveal className="case-index light"><span>06</span><h2>Architecture</h2></Reveal>
           <Reveal><p className="architecture-intro">The resident and administrative React applications use the same Flask REST API. SQLAlchemy maps the API&apos;s data models to PostgreSQL, and the repository keeps the applications and shared interface code together in a Turborepo monorepo.</p></Reveal>
           <Reveal><Architecture /></Reveal>
+          <Reveal className="case-body"><h3>One complete workflow: document request to claim</h3><p>A resident signs in and submits a document request. An authorized administrator reviews the request within the relevant location scope, processes its requirements and payment where applicable, and releases the generated PDF. QR verification supports checking the released document, and the claim workflow records its collection.</p><p>This describes the implemented workflow documented in the project and existing CV. The public demo is a learning environment, not a government service. It does not establish a production payment integration or current availability of every hosted dependency.</p><a href="https://github.com/itszoriel/Munlink-reg-3" target="_blank" rel="noreferrer">Inspect the source and workflow implementation ↗</a></Reveal>
         </section>
 
         <section className="case-section">

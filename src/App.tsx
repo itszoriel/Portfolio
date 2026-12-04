@@ -6,6 +6,8 @@ import { useTheme } from './hooks'
 import { HomePage } from './pages/HomePage'
 
 const MunLinkCaseStudy = lazy(() => import('./pages/MunLinkCaseStudy').then((module) => ({ default: module.MunLinkCaseStudy })))
+const Workspace = lazy(() => import('./workspace/Workspace').then(module => ({ default: module.Workspace })))
+const EvidencePage = lazy(() => import('./pages/EvidencePage').then(module => ({ default: module.EvidencePage })))
 
 function App() {
   const { isDark, toggleTheme } = useTheme()
@@ -39,6 +41,9 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/work/munlink" element={<Suspense fallback={<main className="route-loading" aria-label="Loading case study" />}><MunLinkCaseStudy /></Suspense>} />
+        <Route path="/admin/*" element={<Suspense fallback={<main className="route-loading" aria-label="Loading private workspace" />}><Workspace /></Suspense>} />
+        <Route path="/roles/:role" element={<Suspense fallback={<main className="route-loading" />}><EvidencePage /></Suspense>} />
+        <Route path="/work/application-workspace" element={<Suspense fallback={<main className="route-loading" />}><EvidencePage /></Suspense>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <CommandMenu open={commandOpen} onClose={() => setCommandOpen(false)} />

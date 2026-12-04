@@ -15,6 +15,7 @@ export function Footer() {
           <SocialLink label="Instagram" href={socialLinks.instagram} compact />
           <SocialLink label={emailAddress} href={socialLinks.email} compact />
           <a href="#top">Back to top ↑</a>
+          <a href="/admin/login">Admin</a>
         </div>
       </div>
       <div className="footer-meta"><span>© {new Date().getFullYear()}</span><span>Taltal, Masinloc, Zambales, Philippines · PHT (UTC+8)</span></div>

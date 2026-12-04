@@ -4,6 +4,18 @@ This is my personal developer portfolio. It includes my projects, experience, sk
 
 Built with React, TypeScript, Vite, and Tailwind CSS.
 
+## Private application workspace
+
+Owner login: `/admin/login`; workspace: `/admin/documents`. Includes a versioned,
+evidence-backed master profile, editable application packs, private PDF/ZIP exports,
+application history, requirements mapping, optional interview preparation and shared
+server-side Gemini limits. Missing configuration blocks owner login and AI.
+
+Read [setup, owner authorization, limits and verification](docs/application-workspace.md).
+The [environment example](.env.example) contains placeholders only. Public role
+views live under `/roles/`; `/work/application-workspace` is a fictional public demo
+with no access to private records or model endpoints.
+
 ## Run locally
 
 ```bash
