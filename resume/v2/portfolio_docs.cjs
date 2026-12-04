@@ -48,13 +48,13 @@ function resume(photo) {
   k.push(B.row({ runs: [B.t('MunLink — Municipal Services Platform', { bold: true }), B.t('  |  '), B.link('Live demo', 'https://munlink-zambales-of1v.onrender.com/')], right: 'Developer & maintainer', after: 0 }));
   k.push(B.row({ runs: [B.meta(MUNLINK_META)], after: 30 }));
   [
-    'Built a resident app and staff portal on a shared Flask REST API and PostgreSQL model.',
+    'Built a resident app and staff portal on a shared Flask REST API and PostgreSQL.',
     'Developed document, payment and QR-verified PDF workflows, programs, reports and a marketplace.',
     'Protected resident IDs with private storage, scoped access and logged views of sensitive files.',
     'Maintain a pytest suite for authorization and privacy; recently redesigned and redeployed both apps.',
     'Started as a three-person course project where I handled development; now maintained solo.',
   ].forEach((b) => k.push(B.bullet(b)));
-  k.push(B.row({ runs: [B.t('Undergraduate Thesis — Merkle Root Credential Verification', { bold: true })], right: 'Researcher / developer', after: 0, before: 80 }));
+  k.push(B.row({ runs: [B.t(THESIS_NAME + ' Authenticity and Gas-Efficient Issuance', { bold: true })], right: 'Researcher / developer', after: 0, before: 80 }));
   k.push(B.row({ runs: [B.meta('Solidity, TypeScript, Hardhat, Ethereum Sepolia  |  four-member team  |  defended, approved')], after: 30 }));
   [
     'Worked on the TypeScript Merkle library, Solidity contracts and 83 passing tests.',
@@ -135,8 +135,8 @@ function cv() {
     'Helped validate the measurements: six integrity checks, 108 observations across four designs from 1 to 3,000 credentials, and 12 values re-measured on live Sepolia that matched exactly.',
     'Anchoring one root cost 48,730 gas at every batch size against 47,712 gas per credential, so batching pays from 2 credentials. At 1,000 credentials it saved 99.9% against the published pattern and 97.3% against the cheapest baseline.',
     'The batched per-credential storage design could not run beyond about 2,631 credentials (block gas limit); one Merkle root anchors any batch in a single transaction and 32 bytes.',
-    'Our proof-of-concept app, MerkleCred (issuer, verifier and admin pages), anchored 10 credentials in one Sepolia transaction, verified all 10 at no gas cost and rejected 3 forged credentials.',
-    'Deployed and source-verified both contracts on Ethereum Sepolia; only 32-byte digests go on-chain, never personal data.',
+    'Our proof-of-concept app, MerkleCred (issuer, verifier and admin pages), anchored 10 credentials in one Sepolia transaction, verified all 10 at no gas cost and rejected one altered and two fabricated credentials.',
+    'Deployed both contracts on Ethereum Sepolia and published their source code; only 32-byte digests go on-chain, never personal data.',
   ].forEach((b) => k.push(B.bullet(b)));
   k.push(B.row({ runs: [B.meta('Adviser: Maria Amelia E. Damian, PhD  |  Panel: Nerissa L. Javier, DIT (chair); John Lenon E. Agatep, MSCS, EdD; Israel M. Cabasug, MSCS')], after: 0, before: 40 }));
 

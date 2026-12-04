@@ -73,9 +73,9 @@ THESIS_BULLETS = [
     "Participated in Solidity prototype development, issuer access control, automated testing, gas measurement, technical documentation, results analysis, and preparation for the successful final defense.",
     "Helped execute correctness, tamper-evidence, encoding-integrity, access-control, authenticity, and cross-implementation TypeScript/Solidity verification tests.",
     "Participated in a controlled four-arm evaluation covering batch sizes from 1 to 3,000 credentials with three repetitions per measurement cell and live-network confirmation on Ethereum Sepolia.",
-    "The supplied study reports approximately 48,730 gas per Merkle batch versus 47,712 gas for a single literature-baseline credential write; matched durability-tier comparisons broke even at two credentials.",
+    "The study measured 48,730 gas per Merkle batch at every batch size versus 47,712 gas for a single literature-baseline credential write; matched durability-tier comparisons broke even at two credentials.",
     "At 1,000 credentials, the four-arm study measured 99.9% lower anchoring gas than the literature baseline and 97.3% lower than its log-based baseline; all 12 Sepolia confirmation cells matched local measurements. Results are specific to the study setup.",
-    "Deployed and source-verified the BaselineAnchor and MerkleAnchor Solidity contracts on Ethereum Sepolia.",
+    "Deployed the BaselineAnchor and MerkleAnchor Solidity contracts on Ethereum Sepolia and published their source code.",
 ]
 
 SPES_BULLETS = [
@@ -438,7 +438,7 @@ def build_cv():
         "MerkleAnchor 0x2f5D...deF8",
         "https://sepolia.etherscan.io/address/0x2f5D48A9AC370e3cA81301107f1828E21500deF8#code",
     )
-    add_labeled_paragraph(document, "Thesis adviser", "Amelia E. Damian", style="CV Meta")
+    add_labeled_paragraph(document, "Thesis adviser", "Maria Amelia E. Damian, PhD", style="CV Meta")
     add_labeled_paragraph(document, "Panel members", "Dr. John Lenon E. Agatep, Nerissa L. Javier, Israel M. Cabasug", style="CV Meta")
 
     add_section_heading(document, "Professional Experience")
@@ -593,7 +593,7 @@ def build_pdf():
             styles["meta"],
         )
     )
-    pdf_labeled(story, styles, "Thesis adviser", "Amelia E. Damian", "meta")
+    pdf_labeled(story, styles, "Thesis adviser", "Maria Amelia E. Damian, PhD", "meta")
     pdf_labeled(story, styles, "Panel members", "Dr. John Lenon E. Agatep, Nerissa L. Javier, Israel M. Cabasug", "meta")
 
     pdf_section(story, styles, "Professional Experience")
