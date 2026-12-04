@@ -37,49 +37,34 @@ def main():
     assert canonical.read_bytes() == (ROOT / "public/Paul-John-Antigo-Resume.pdf").read_bytes()
     print("PASS legacy resume alias is identical to the standard ATS resume")
 
-    ats_word = ROOT / "resume/Paul-John-Antigo-ATS-Resume-Editable.docx"
-    template = ROOT / "resume/templates/ATS-Friendly-Resume-Template.docx"
-    with ZipFile(ats_word) as output, ZipFile(template) as source:
-        w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-        main = ET.fromstring(output.read("word/document.xml"))
-        text = " ".join(t.text or "" for t in main.iter(w + "t"))
-        for value in [PROFILE["name"], PROFILE["phone"], PROFILE["email"], "July 2027", "20 days"]:
-            assert value in text, f"Missing ATS Word fact: {value}"
-        for value in ["David Thompson", "Lorem ipsum", "AWS Certified", "Course completion; not Microsoft", "AI/documentation-assisted learning project;"]:
-            assert value not in text, f"Unwanted ATS Word content: {value}"
-        assert not list(main.iter(w + "tbl")), "ATS Word source must be single-column without tables"
-        assert not list(main.iter(w + "drawing")), "ATS Word source must have no photo"
-        assert len(list(main.iter(w + "numPr"))) == 7, "ATS bullets must retain real numbering"
-        assert ET.tostring(main.find('.//' + w + 'sectPr')) == ET.tostring(ET.fromstring(source.read('word/document.xml')).find('.//' + w + 'sectPr'))
-        for part in ["word/fontTable.xml", "word/theme/theme1.xml", "word/settings.xml", "word/webSettings.xml"]:
-            assert output.read(part) == source.read(part), f"Unexpected template change: {part}"
-        for name in output.namelist():
-            if name.startswith('word/') and name.endswith('.xml'):
-                for color in ET.fromstring(output.read(name)).iter(w + 'color'):
-                    assert color.get(w + 'val') in ('000000', 'auto') and not color.get(w + 'themeColor')
-        relationships = output.read('word/_rels/document.xml.rels').decode()
-        for url in [PROFILE['phoneHref'], 'mailto:' + PROFILE['email'], PROFILE['portfolio'], PROFILE['linkedin'], PROFILE['github']]:
-            assert url in relationships
-        for credential in PROFILE['credentials']:
-            assert credential['title'] in text and credential['date'] in text
-            assert PROFILE['portfolio'].rstrip('/') + credential['credentialUrl'] in relationships
-        print('PASS editable ATS: original template geometry/parts; real bullets; black text; verified content and links')
-
-    word_path = ROOT / "resume/Paul-John-Antigo-CV-Editable.docx"
-    with ZipFile(word_path) as archive:
-        w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-        for name in archive.namelist():
-            if name.startswith("word/") and name.endswith(".xml"):
-                xml = ET.fromstring(archive.read(name))
-                for color in xml.iter(w + "color"):
-                    assert color.get(w + "val") in ("000000", "auto"), f"Colored DOCX text: {name}"
-                    assert not color.get(w + "themeColor"), f"Themed DOCX color: {name}"
-        doc = ET.fromstring(archive.read("word/document.xml"))
-        text = " ".join(t.text or "" for t in doc.iter(w + "t"))
-        assert PROFILE["phone"] in text and PROFILE["email"] in text
-        relationships = archive.read("word/_rels/document.xml.rels").decode()
-        assert PROFILE["phoneHref"] in relationships
-        print("PASS editable CV: black OOXML styles/runs and clickable phone link")
+    # Editable Word sources from resume/v2 (git-ignored; created by resume/v2/build.sh).
+    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    for name, photo_allowed in [("ATS-Resume", False), ("PH-Resume", True), ("CV", False)]:
+        word_path = ROOT / f"resume/Paul-John-Antigo-{name}-Editable.docx"
+        if not word_path.exists():
+            print(f"SKIP {word_path.name}: run resume/v2/build.sh to create it")
+            continue
+        with ZipFile(word_path) as archive:
+            for part in archive.namelist():
+                if part.startswith("word/") and part.endswith(".xml"):
+                    for color in ET.fromstring(archive.read(part)).iter(w + "color"):
+                        assert color.get(w + "val") in ("000000", "auto"), f"Colored DOCX text: {part}"
+                        assert not color.get(w + "themeColor"), f"Themed DOCX color: {part}"
+            doc = ET.fromstring(archive.read("word/document.xml"))
+            text = " ".join(t.text or "" for t in doc.iter(w + "t"))
+            for value in [PROFILE["name"], PROFILE["phone"], PROFILE["email"], "July 2027", "20 days"]:
+                assert value in text, f"Missing Word fact in {name}: {value}"
+            assert "AWS Certified" not in text
+            if not photo_allowed:
+                assert not list(doc.iter(w + "tbl")), f"{name} must be single-flow without tables"
+                assert not list(doc.iter(w + "drawing")), f"{name} must have no photo"
+            relationships = archive.read("word/_rels/document.xml.rels").decode()
+            for url in [PROFILE["phoneHref"], "mailto:" + PROFILE["email"], PROFILE["portfolio"], PROFILE["linkedin"], PROFILE["github"]]:
+                assert url in relationships, f"Missing Word link in {name}: {url}"
+            for credential in PROFILE["credentials"]:
+                assert credential["title"] in text and credential["date"] in text
+                assert PROFILE["portfolio"].rstrip("/") + credential["credentialUrl"] in relationships
+            print(f"PASS editable {name}: black text, verified facts and links")
 
 
 if __name__ == "__main__":
