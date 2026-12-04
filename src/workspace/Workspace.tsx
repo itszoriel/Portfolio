@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { Application, Content, Feedback, Input, Interview, Profile, Requirement, Usage } from './types'
@@ -152,7 +153,7 @@ export function Workspace() {
               <label className="ws-field"><span>Assessment</span><select value={r.status} onChange={e => change({ status: e.target.value })}>{['Supported', 'Partially supported', 'Gap or needs confirmation'].map(s => <option key={s}>{s}</option>)}</select></label>
               <Field label="Assessment explanation" value={r.explanation} onChange={v => change({ explanation: v })} maxLength={700} multiline />
               <label className="ws-field"><span>Supporting profile claims (Ctrl/Cmd to select multiple)</span><select multiple value={r.claimIds} onChange={e => { const claimIds = Array.from(e.target.selectedOptions, o => o.value); change({ claimIds, evidenceIds: [...new Set(draft.profileSnapshot.claims.filter(c => claimIds.includes(c.id)).flatMap(c => c.evidenceIds))] }) }}>{draft.profileSnapshot.claims.filter(c => c.approved).map(c => <option key={c.id} value={c.id}>{c.title}</option>)}</select></label>
-              <div className="ws-links">{r.evidenceIds.map(id => { const e = draft.profileSnapshot.evidence.find(e => e.id === id); return e && <a key={id} href={e.url} target="_blank" rel="noreferrer">{e.label} ↗</a> })}</div>
+              <div className="ws-links">{r.evidenceIds.map(id => { const e = draft.profileSnapshot.evidence.find(e => e.id === id); return e && <a key={id} href={e.url} target="_blank" rel="noreferrer">{e.label}<ArrowUpRight className="link-arrow" size={14} aria-hidden="true" /></a> })}</div>
               <button onClick={() => content('requirements', draft.content.requirements.filter((_, i) => i !== index))}>Remove requirement</button>
             </article>
           })}

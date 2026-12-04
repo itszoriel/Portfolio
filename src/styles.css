@@ -44,6 +44,7 @@
 .public-role-views>span { font: 10px var(--font-mono); color: var(--muted); }
 .public-role-views a:hover { color: var(--accent); }
 .workspace .public-role-views { padding: 24px 0; margin: 20px 0 40px; }
+.link-arrow { display: inline-block; flex: 0 0 auto; margin-left: 4px; vertical-align: -2px; }
 .skill-evidence-link { display: inline-block; margin-top: 16px; color: var(--accent); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; background: var(--paper); }
 body { margin: 0; min-width: 0; background: var(--paper); color: var(--ink); }
