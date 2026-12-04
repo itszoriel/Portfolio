@@ -20,7 +20,7 @@ const CERTS = [
   { title: 'Developing Designs for User Experience', issuer: 'TESDA Online Program', date: 'July 15, 2026', url: SITE + 'credentials/developing-designs-for-user-experience.pdf' },
 ];
 const TITLE = 'Software Developer';
-const SUMMARY = 'Fourth-year BS Computer Science student and Dean\'s Lister who builds and maintains a live full-stack platform end to end: React and TypeScript, a Python (Flask) REST API, PostgreSQL and deployment. Strong in secure, privacy-aware systems, testing and documentation, with measurable results in blockchain research. Uses AI tools daily to work faster and more creatively, reviewing every output. Available for internship/OJT from December 2026.';
+const SUMMARY = 'Fourth-year BS Computer Science student and Dean\'s Lister who builds and maintains a live full-stack platform end to end: React and TypeScript, a Python (Flask) REST API, PostgreSQL and deployment. Strong in secure, privacy-aware systems, testing and documentation, and co-author of a blockchain thesis with measured results. Uses AI tools daily to work faster and more creatively, reviewing every output. Available for internship/OJT from December 2026.';
 const SPES = {
   dates: '06/2025 – 07/2025', role: 'IT Support Assistant (DOLE SPES, 20 days)', org: 'Cisco Department, Northern Zambales College, Inc.', where: 'Masinloc, Zambales',
 };
@@ -39,7 +39,7 @@ function certRows(B, labelText, withKicker) {
 function resume(photo) {
   const B = make({ body: 19 });
   const k = [];
-  k.push(...B.header({ name: 'Paul John E. Antigo', title: TITLE, contactLines: CONTACT_PHOTO, photo }));
+  k.push(...B.header({ name: 'Paul John E. Antigo', title: TITLE, contactLines: photo ? CONTACT_PHOTO : CONTACT, photo }));
   k.push(B.rule(140));
   k.push(B.row({ left: 'Summary', runs: [B.t(SUMMARY)], after: 0 }));
 
@@ -55,10 +55,11 @@ function resume(photo) {
     'Started as a three-person course project where I handled development; now maintained solo.',
   ].forEach((b) => k.push(B.bullet(b)));
   k.push(B.row({ runs: [B.t('Undergraduate Thesis — Merkle Root Credential Verification', { bold: true })], right: 'Researcher / developer', after: 0, before: 80 }));
-  k.push(B.row({ runs: [B.meta('Solidity, TypeScript, Hardhat, Ethereum Sepolia  |  four-member team')], after: 30 }));
+  k.push(B.row({ runs: [B.meta('Solidity, TypeScript, Hardhat, ethers, Ethereum Sepolia  |  four-member team')], after: 30 }));
   [
-    'Worked on TypeScript Merkle proof and verification logic, the Solidity prototype and tests.',
-    'At 1,000 credentials, the study measured 99.9% lower anchoring gas than the baseline.',
+    'Worked on the TypeScript Merkle library, Solidity contracts and 83 passing tests.',
+    'At 1,000 credentials, one Merkle root used 97.3% less gas than the cheapest baseline.',
+    'Our app MerkleCred verified 10 credentials on Sepolia and rejected 3 forgeries.',
   ].forEach((b) => k.push(B.bullet(b)));
 
   k.push(B.rule());
@@ -106,7 +107,7 @@ function cv() {
     ['Data', 'PostgreSQL, relational database design, Supabase Storage, Excel, Tableau, data preparation'],
     ['Testing & quality', 'pytest, manual functional and role-based testing, API and end-to-end checks, debugging'],
     ['Engineering tools', 'Git, GitHub, Docker, Turborepo, VS Code, ReportLab, terminal/CLI, basic Linux'],
-    ['Blockchain & research', 'Hardhat, Ethereum Sepolia, Merkle trees, Keccak-256, gas benchmarking'],
+    ['Blockchain & research', 'Hardhat, ethers, Ethereum Sepolia, Merkle trees, Keccak-256, gas measurement'],
     ['AI-assisted work', 'Detailed prompting, task breakdown, context management, and validating every output'],
   ]));
   section('Projects');
@@ -125,18 +126,19 @@ function cv() {
   // Page 2
   section('Research', true);
   k.push(B.row({ left: 'Research Experience', runs: [B.t(THESIS_NAME + ' Authenticity and Gas-Efficient Issuance', { bold: true })], after: 0 }));
-  k.push(B.row({ runs: [B.meta('Undergraduate thesis, President Ramon Magsaysay State University  |  Researcher / developer, four-member team  |  Final defense pending')], after: 0 }));
-  k.push(B.row({ runs: [B.meta('Solidity 0.8.28, TypeScript, Hardhat, Ethereum Sepolia, Merkle trees, Keccak-256')], after: 30 }));
+  k.push(B.row({ runs: [B.meta('Undergraduate thesis, President Ramon Magsaysay State University  |  Researcher / developer, four-member team')], after: 0 }));
+  k.push(B.row({ runs: [B.meta('Solidity 0.8.28, TypeScript, Hardhat, ethers, Node.js, Ethereum Sepolia, Keccak-256')], after: 30 }));
   [
-    'Contributed to a framework that anchors one Merkle root per credential batch while keeping each credential verifiable through Merkle inclusion proofs.',
-    'Worked on TypeScript credential processing, canonical encoding, deterministic synthetic data, Merkle tree construction, proof generation and verification.',
-    'Took part in Solidity prototype development, issuer access control, automated testing, gas measurement, documentation, results analysis and defense preparation.',
-    'Helped run correctness, tamper-evidence, encoding-integrity, access-control and cross-implementation (TypeScript/Solidity) verification tests.',
-    'Took part in a four-arm evaluation from 1 to 3,000 credentials, with three repetitions per cell and live-network confirmation on Ethereum Sepolia.',
-    'The study reports about 48,730 gas per Merkle batch versus 47,712 gas for one baseline credential write; at 1,000 credentials it measured 99.9% lower anchoring gas than the literature baseline. All 12 Sepolia confirmation cells matched local measurements; results are specific to the study setup.',
-    'Deployed and source-verified the BaselineAnchor and MerkleAnchor contracts on Ethereum Sepolia.',
+    'Co-authored a study that evaluates Merkle root anchoring for TESDA micro-credentials and compares it with per-credential anchoring, with the anchoring technique as the only difference.',
+    'Worked on the TypeScript library: length-prefixed, Unicode-normalized record encoding, Keccak-256 hashing with separate leaf and node prefixes, promote-last tree construction, proof generation and verification.',
+    'Took part in building the Solidity contracts (MerkleAnchor, BaselineAnchor, shared issuer access control), the 83-test automated suite, gas measurement, documentation and results analysis.',
+    'Helped validate the measurements: six integrity checks, 108 observations across four designs from 1 to 3,000 credentials, and 12 values re-measured on live Sepolia that matched exactly.',
+    'Anchoring one root cost 48,730 gas at every batch size against 47,712 gas per credential, so batching pays from 2 credentials. At 1,000 credentials it saved 99.9% against the published pattern and 97.3% against the cheapest baseline.',
+    'The batched per-credential storage design could not run beyond about 2,631 credentials (block gas limit); one Merkle root anchors any batch in a single transaction and 32 bytes.',
+    'Our proof-of-concept app, MerkleCred (issuer, verifier and admin pages), anchored 10 credentials in one Sepolia transaction, verified all 10 at no gas cost and rejected 3 forged credentials.',
+    'Deployed and source-verified both contracts on Ethereum Sepolia; only 32-byte digests go on-chain, never personal data.',
   ].forEach((b) => k.push(B.bullet(b)));
-  k.push(B.row({ runs: [B.meta('Thesis adviser: Amelia E. Damian  |  Panel: Dr. John Lenon E. Agatep, Nerissa L. Javier, Israel M. Cabasug')], after: 0, before: 40 }));
+  k.push(B.row({ runs: [B.meta('Adviser: Maria Amelia E. Damian, PhD  |  Panel: Nerissa L. Javier, DIT (chair); John Lenon E. Agatep, MSCS, EdD; Israel M. Cabasug, MSCS')], after: 0, before: 40 }));
 
   section('Experience');
   k.push(B.row({ left: 'Work Experience', runs: [], after: 30 }));
