@@ -39,8 +39,8 @@ confirmation cells are reported in Table 22, PDF page 112.
 
 ## Items still requiring the owner's review
 
-- Thesis final-defense status and in-progress coursework were retained as supplied;
-  no later completion evidence was provided. Update these if their status has changed.
+- Thesis status confirmed by the owner (December 2026): successfully defended and
+  approved. CS Thesis Writing II moved from in-progress to completed coursework.
 - MunLink's exact original start month/year, thesis completion date, and AWS exam
   date remain unspecified. The application documents do not invent those dates.
 - The certificate name variants above are issuer spellings, not edited certificates.

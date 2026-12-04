@@ -55,7 +55,7 @@ function resume(photo) {
     'Started as a three-person course project where I handled development; now maintained solo.',
   ].forEach((b) => k.push(B.bullet(b)));
   k.push(B.row({ runs: [B.t('Undergraduate Thesis — Merkle Root Credential Verification', { bold: true })], right: 'Researcher / developer', after: 0, before: 80 }));
-  k.push(B.row({ runs: [B.meta('Solidity, TypeScript, Hardhat, ethers, Ethereum Sepolia  |  four-member team  |  approved')], after: 30 }));
+  k.push(B.row({ runs: [B.meta('Solidity, TypeScript, Hardhat, Ethereum Sepolia  |  four-member team  |  defended, approved')], after: 30 }));
   [
     'Worked on the TypeScript Merkle library, Solidity contracts and 83 passing tests.',
     'At 1,000 credentials, one Merkle root used 97.3% less gas than the cheapest baseline.',
@@ -126,7 +126,7 @@ function cv() {
   // Page 2
   section('Research', true);
   k.push(B.row({ left: 'Research Experience', runs: [B.t(THESIS_NAME + ' Authenticity and Gas-Efficient Issuance', { bold: true })], after: 0 }));
-  k.push(B.row({ runs: [B.meta('Undergraduate thesis, President Ramon Magsaysay State University  |  Researcher / developer, four-member team  |  Completed and approved')], after: 0 }));
+  k.push(B.row({ runs: [B.meta('Undergraduate thesis, President Ramon Magsaysay State University  |  Researcher / developer, four-member team  |  Defended and approved')], after: 0 }));
   k.push(B.row({ runs: [B.meta('Solidity 0.8.28, TypeScript, Hardhat, ethers, Node.js, Ethereum Sepolia, Keccak-256')], after: 30 }));
   [
     'Co-authored a study that evaluates Merkle root anchoring for TESDA micro-credentials and compares it with per-credential anchoring, with the anchoring technique as the only difference.',
@@ -175,8 +175,8 @@ function cv() {
   k.push(...B.skillLines('Relevant Coursework', [
     ['Software & algorithms', 'Data Structures and Algorithms, Object-Oriented Programming, Algorithms and Complexity, Programming Languages, Software Engineering I and II'],
     ['Systems & data', 'Information Management, Operating Systems, Networks and Communications, Computer Architecture and Organization, Probability and Statistics'],
-    ['Research & writing', 'CS Thesis Writing I, Scientific and Technical Writing'],
-    ['In progress', 'Automata Theory and Formal Languages, Information Assurance and Security, Human-Computer Interaction, CS Thesis Writing II, 600-hour Practicum'],
+    ['Research & writing', 'CS Thesis Writing I and II, Scientific and Technical Writing'],
+    ['In progress', 'Automata Theory and Formal Languages, Information Assurance and Security, Human-Computer Interaction, 600-hour Practicum'],
   ]));
   section('Development');
   k.push(B.row({ left: 'Ongoing Learning', runs: [B.t('Self-directed study of cloud and generative AI fundamentals; continued MunLink development; small projects to learn unfamiliar tools, such as workflow automation.')], after: 0 }));

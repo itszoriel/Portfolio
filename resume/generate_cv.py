@@ -70,7 +70,7 @@ MUNLINK_BULLETS = [
 THESIS_BULLETS = [
     "Contributed to the design and development of a framework that anchors one Merkle root per credential batch while preserving individual verification through Merkle inclusion proofs.",
     "Worked on TypeScript-based credential processing, canonical encoding, deterministic synthetic data generation, Merkle tree construction, proof generation, and proof verification.",
-    "Participated in Solidity prototype development, issuer access control, automated testing, gas measurement, technical documentation, results analysis, and defense preparation.",
+    "Participated in Solidity prototype development, issuer access control, automated testing, gas measurement, technical documentation, results analysis, and preparation for the successful final defense.",
     "Helped execute correctness, tamper-evidence, encoding-integrity, access-control, authenticity, and cross-implementation TypeScript/Solidity verification tests.",
     "Participated in a controlled four-arm evaluation covering batch sizes from 1 to 3,000 credentials with three repetitions per measurement cell and live-network confirmation on Ethereum Sepolia.",
     "The supplied study reports approximately 48,730 gas per Merkle batch versus 47,712 gas for a single literature-baseline credential write; matched durability-tier comparisons broke even at two credentials.",
@@ -419,7 +419,7 @@ def build_cv():
     document.add_page_break()
     add_section_heading(document, "Research Experience")
     add_entry_heading(document, "Merkle Root Framework for Micro-Credential Verification Authenticity and Gas-Efficient Issuance")
-    add_meta(document, "Undergraduate Thesis, President Ramon Magsaysay State University | Researcher / Developer, four-member team | Final defense pending")
+    add_meta(document, "Undergraduate Thesis, President Ramon Magsaysay State University | Researcher / Developer, four-member team | Defended and approved")
     add_meta(document, "Solidity 0.8.28, TypeScript, Hardhat, Ethereum Sepolia, Merkle trees, Keccak-256")
     for item in THESIS_BULLETS:
         add_bullet(document, item, num_id)
@@ -475,12 +475,12 @@ def build_cv():
     add_labeled_paragraph(
         document,
         "Research and communication",
-        "CS Thesis Writing I, Scientific and Technical Writing",
+        "CS Thesis Writing I and II, Scientific and Technical Writing",
     )
     add_labeled_paragraph(
         document,
         "In progress",
-        "Automata Theory and Formal Languages, Information Assurance and Security, Introduction to Human-Computer Interaction, CS Thesis Writing II, 600-hour Practicum",
+        "Automata Theory and Formal Languages, Information Assurance and Security, Introduction to Human-Computer Interaction, 600-hour Practicum",
     )
 
     add_section_heading(document, "Continuing Professional Development")
@@ -579,7 +579,7 @@ def build_pdf():
         styles,
         "Merkle Root Framework for Micro-Credential Verification Authenticity and Gas-Efficient Issuance",
         (
-            "Undergraduate Thesis, President Ramon Magsaysay State University | Researcher / Developer, four-member team | Final defense pending",
+            "Undergraduate Thesis, President Ramon Magsaysay State University | Researcher / Developer, four-member team | Defended and approved",
             "Solidity 0.8.28, TypeScript, Hardhat, Ethereum Sepolia, Merkle trees, Keccak-256",
         ),
     )
@@ -631,8 +631,8 @@ def build_pdf():
     pdf_section(story, styles, "Relevant Coursework")
     pdf_labeled(story, styles, "Software and algorithms", "Data Structures and Algorithms, Object-Oriented Programming, Algorithms and Complexity, Programming Languages, Software Engineering I and II", "body")
     pdf_labeled(story, styles, "Systems and data", "Information Management, Operating Systems, Networks and Communications, Computer Architecture and Organization, Probability Theory and Statistics", "body")
-    pdf_labeled(story, styles, "Research and communication", "CS Thesis Writing I, Scientific and Technical Writing", "body")
-    pdf_labeled(story, styles, "In progress", "Automata Theory and Formal Languages, Information Assurance and Security, Introduction to Human-Computer Interaction, CS Thesis Writing II, 600-hour Practicum", "body")
+    pdf_labeled(story, styles, "Research and communication", "CS Thesis Writing I and II, Scientific and Technical Writing", "body")
+    pdf_labeled(story, styles, "In progress", "Automata Theory and Formal Languages, Information Assurance and Security, Introduction to Human-Computer Interaction, 600-hour Practicum", "body")
 
     pdf_section(story, styles, "Continuing Professional Development")
     for item in (
