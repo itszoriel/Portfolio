@@ -39,7 +39,7 @@ def main():
 
     # Editable Word sources from resume/v2 (git-ignored; created by resume/v2/build.sh).
     w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-    for name, photo_allowed in [("ATS-Resume", False), ("PH-Resume", True), ("CV", False)]:
+    for name, photo_allowed in [("ATS-Resume", False), ("PH-Resume", True), ("CV", True)]:
         word_path = ROOT / f"resume/Paul-John-Antigo-{name}-Editable.docx"
         if not word_path.exists():
             print(f"SKIP {word_path.name}: run resume/v2/build.sh to create it")

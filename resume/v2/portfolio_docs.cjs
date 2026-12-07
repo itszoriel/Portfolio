@@ -89,12 +89,12 @@ function resume(photo) {
   return B.doc({ title: 'Resume - Paul John E. Antigo', creator: 'Paul John E. Antigo', children: k });
 }
 
-function cv() {
+function cv(photo) {
   const B = make({});
   const k = [];
   const section = (name, pageBreak = false) => { k.push(B.rule(pageBreak ? 0 : 60, pageBreak)); return name; };
   k.push(new (require('docx').Paragraph)({ spacing: { after: 60 }, children: [B.t('CURRICULUM VITAE', { size: 18, bold: true })] }));
-  k.push(...B.header({ name: 'Paul John E. Antigo', title: TITLE, contactLines: CONTACT }));
+  k.push(...B.header({ name: 'Paul John E. Antigo', title: TITLE, contactLines: photo ? CONTACT_PHOTO : CONTACT, photo }));
 
   // Page 1
   section('Profile');
@@ -192,5 +192,5 @@ function cv() {
   const B = make({});
   await B.save(resume(null), path.join(OUT, 'Paul-John-Antigo-ATS-Resume.docx'));
   await B.save(resume(PHOTO), path.join(OUT, 'Paul-John-Antigo-PH-Resume.docx'));
-  await B.save(cv(), path.join(OUT, 'Paul-John-Antigo-CV.docx'));
+  await B.save(cv(PHOTO), path.join(OUT, 'Paul-John-Antigo-CV.docx'));
 })();
