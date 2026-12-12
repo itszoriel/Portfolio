@@ -189,6 +189,8 @@ kbd { font: 400 12px var(--font-mono); border: 1px solid var(--line); background
 .more .project-detail-grid, .more .stack-row { margin-left: 0; }
 .more .project-detail-grid { margin-top: 12px; }
 .experience-content .more { grid-column: 1 / -1; margin: 8px 0 0; }
+.about-copy .more { margin: 0; }
+.about-copy .more-body { padding-top: 14px; }
 .experience-content .more .responsibility-grid { grid-column: auto; grid-row: auto; grid-template-columns: 1fr 1fr; column-gap: 40px; border-top: 0; }
 @media (prefers-reduced-motion: reduce) { .more > summary svg { transition: none; } }
 .also-built { display: grid; grid-template-columns: .8fr 1.2fr auto; align-items: center; gap: var(--section-column-gap); margin: 32px 0 0 var(--section-content-inset); padding: 32px; border: 1px solid var(--line); }

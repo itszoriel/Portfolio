@@ -63,7 +63,7 @@ export function HomePage() {
               <ResumePicker />
             </Reveal>
             <Reveal className="hero-bottom">
-              <div className="status"><i /><span>Currently learning, building, and open to opportunities.</span></div>
+              <div className="status"><i /><span>Incoming intern at FocusLab-Tech Corp. Still learning and building.</span></div>
               <div className="hero-socials">
                 <SocialLink label="GitHub" href={socialLinks.github} compact />
                 <SocialLink label="LinkedIn" href={socialLinks.linkedin} compact />
@@ -212,31 +212,37 @@ export function HomePage() {
             <Reveal className="about-lede"><p>I like figuring things out, trying ideas, and learning from the process of making them work.</p></Reveal>
             <Reveal className="about-copy">
               <p>I&apos;m {personName}, a {profile.education.status.toLowerCase()} at {profile.education.institution}, {profile.education.campus}. I expect to graduate in {profile.education.expectedGraduation}.</p>
-              <p>My undergraduate thesis, <cite>Merkle Root Framework for Micro-Credential Verification Authenticity and Gas-Efficient Issuance</cite>, was successfully defended and approved. It compares Merkle root anchoring with per-credential anchoring using Solidity, TypeScript, and Ethereum Sepolia, and includes a proof-of-concept app called MerkleCred. I worked on it as a researcher and developer in a four-member team.</p>
-              <p>I learn best through hands-on experience. Projects, coursework, and real-world opportunities have allowed me to explore different areas of technology—from software and databases to data, user experience, security, and emerging technologies.</p>
-              <p>I’m still early in my journey, so I try to stay open-minded about where my interests may lead. What matters most to me right now is building strong fundamentals, learning from experience, and becoming more confident in solving unfamiliar problems.</p>
-              <p>I don’t expect to have everything figured out yet. I’m simply focused on staying curious, improving over time, and finding opportunities where I can contribute while continuing to learn.</p>
+              <p>I&apos;m now starting my journey at FocusLab-Tech Corp., where I&apos;ve accepted a five-month internship on the Chief of Staff Team under the Co-Founder&apos;s Office. I&apos;ll be working on software development, project management, process improvement, and technology projects with social impact.</p>
+              <details className="more about-more">
+                <MoreToggle show="Read my full story" hide="Show less" />
+                <div className="more-body">
+                  <p>My undergraduate thesis, <cite>Merkle Root Framework for Micro-Credential Verification Authenticity and Gas-Efficient Issuance</cite>, was successfully defended and approved. It compares Merkle root anchoring with per-credential anchoring using Solidity, TypeScript, and Ethereum Sepolia, and includes a proof-of-concept app called MerkleCred. I worked on it as a researcher and developer in a four-member team.</p>
+                  <p>I learn best through hands-on experience. Projects, coursework, and real-world opportunities have allowed me to explore different areas of technology—from software and databases to data, user experience, security, and emerging technologies.</p>
+                  <p>I’m still early in my journey, so I try to stay open-minded about where my interests may lead. What matters most to me right now is building strong fundamentals, learning from experience, and becoming more confident in solving unfamiliar problems.</p>
+                  <p>I don’t expect to have everything figured out yet. I’m simply focused on staying curious, improving over time, and finding opportunities where I can contribute while continuing to learn.</p>
+                </div>
+              </details>
             </Reveal>
           </div>
           <Reveal className="now-panel" id="current-learning">
             <div><span className="live-dot" /><h3>Right now</h3></div>
             <ul>
+              <li>Preparing to start my internship at FocusLab-Tech Corp.</li>
               <li>Completing my BS Computer Science degree at PRMSU</li>
               <li>Strengthening my technical and problem-solving fundamentals</li>
               <li>{profile.learning.current}</li>
               <li>{profile.learning.planned}</li>
               <li>Developing personal projects and strengthening my skills through hands-on implementation and testing</li>
               <li>Exploring software, data analytics, cybersecurity, AI, and UX</li>
-              <li>Looking for opportunities to learn, contribute, and gain real-world experience</li>
             </ul>
           </Reveal>
         </section>
 
         <section className="contact-section" id="contact">
-          <Reveal className="contact-top"><h2 className="contact-label">06 / CONTACT</h2><span>OPEN TO OPPORTUNITIES</span></Reveal>
+          <Reveal className="contact-top"><h2 className="contact-label">06 / CONTACT</h2><span>OPEN TO COLLABORATIONS</span></Reveal>
           <Reveal><p className="contact-heading">Let’s build<br /><em>something.</em></p></Reveal>
           <div className="contact-grid">
-            <Reveal><p>I’m open to internships, entry-level opportunities, collaborations, and projects where I can contribute, learn from experienced developers, and continue growing as a software engineer.</p></Reveal>
+            <Reveal><p>I’m open to collaborations, projects, and conversations where I can contribute, learn from experienced developers, and keep growing as a software engineer.</p></Reveal>
             <Reveal className="contact-links">
               <SocialLink label={emailAddress} href={socialLinks.email} />
               <SocialLink label={phoneNumber} href={socialLinks.phone} />

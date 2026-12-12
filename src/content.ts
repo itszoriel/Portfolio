@@ -3,8 +3,8 @@ import profile from './data/profile.json'
 export { profile }
 export const siteUrl = profile.portfolio
 export const personName = profile.name
-export const homeTitle = `${personName} | Computer Science Student & Portfolio`
-export const homeDescription = `Portfolio of ${personName}, a Computer Science student exploring software development, cybersecurity, data, cloud, and AI.`
+export const homeTitle = `${personName} | Computer Science Student & Developer`
+export const homeDescription = `${personName} is a Computer Science student at PRMSU and an incoming intern at FocusLab-Tech Corp. See his projects, including MunLink.`
 
 export const projectUrl = profile.project.demo
 export const projectAdminUrl = profile.project.adminDemo
