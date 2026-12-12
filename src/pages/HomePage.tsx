@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, MapPin } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, MapPin, Plus } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { credentials, emailAddress, exploring, homeDescription, homeTitle, personName, phoneNumber, profile, projectUrl, skillGroups, socialLinks } from '../content'
 import { Footer } from '../components/Footer'
@@ -7,7 +7,6 @@ import { Reveal } from '../components/Reveal'
 import { ResumePicker } from '../components/ResumePicker'
 import { SectionHeading } from '../components/SectionHeading'
 import { SocialLink } from '../components/SocialLink'
-import { RoleViews } from './EvidencePage'
 
 const munlinkFeatures = [
   'Resident web app and separate staff portal',
@@ -22,6 +21,16 @@ const munlinkFeatures = [
 
 const projectStack = profile.project.stack
 
+function MoreToggle({ show, hide }: { show: string; hide: string }) {
+  return <summary><span className="more-show">{show}</span><span className="more-hide">{hide}</span><Plus size={16} aria-hidden="true" /></summary>
+}
+
+const roleLinks = [
+  { title: 'Application Development', href: '/roles/application-development' },
+  { title: 'IT Support', href: '/roles/it-support' },
+  { title: 'Data and Analytics', href: '/roles/data-and-analytics' },
+]
+
 export function HomePage() {
   return (
     <>
@@ -31,7 +40,6 @@ export function HomePage() {
         path="/"
       />
       <main id="main-content">
-        <RoleViews />
         <section className="hero" id="top">
           <div className="hero-copy">
             <Reveal className="hero-kicker">
@@ -105,17 +113,22 @@ export function HomePage() {
               <h3>IT Support Assistant <span>— Cisco Department</span></h3>
               <p className="experience-place">NZC Cisco Department · Northern Zambales College, Inc.<br />Masinloc, Zambales, Philippines</p>
               <p>Selected under the Special Program for Employment of Students (SPES) and assigned to the Cisco Department of Northern Zambales College, Inc., supporting the production and processing of official student identification cards.</p>
-              <div className="responsibility-grid">
-                <span>Encoded and validated student information for accurate ID processing</span>
-                <span>Captured and prepared student photographs for identification card production</span>
-                <span>Organized student records and checked information consistency before printing</span>
-                <span>Assisted with the end-to-end ID production workflow, from data preparation to final output</span>
-                <span>Performed quality checks on completed identification cards</span>
-                <span>Assisted with the organized release and distribution of finished student IDs</span>
-              </div>
-              <div className="experience-takeaways">
-                {['Accuracy', 'Responsibility', 'Data handling', 'Technical support', 'Communication', 'Organization'].map((item) => <code key={item}>{item}</code>)}
-              </div>
+              <details className="more experience-more">
+                <MoreToggle show="Show responsibilities" hide="Hide responsibilities" />
+                <div className="more-body">
+                  <div className="responsibility-grid">
+                    <span>Encoded and validated student information for accurate ID processing</span>
+                    <span>Captured and prepared student photographs for identification card production</span>
+                    <span>Organized student records and checked information consistency before printing</span>
+                    <span>Assisted with the end-to-end ID production workflow, from data preparation to final output</span>
+                    <span>Performed quality checks on completed identification cards</span>
+                    <span>Assisted with the organized release and distribution of finished student IDs</span>
+                  </div>
+                  <div className="experience-takeaways">
+                    {['Accuracy', 'Responsibility', 'Data handling', 'Technical support', 'Communication', 'Organization'].map((item) => <code key={item}>{item}</code>)}
+                  </div>
+                </div>
+              </details>
             </div>
           </Reveal>
         </section>
@@ -139,6 +152,10 @@ export function HomePage() {
             <div><span className="eyebrow">Currently learning / exploring</span><p>Adjacent disciplines that help me build with more context.</p></div>
             <div>{exploring.map((item) => <span key={item}>{item}</span>)}</div>
           </Reveal>
+          <Reveal className="exploring-row role-row">
+            <div><span className="eyebrow">Explore by role</span><p>The evidence behind these skills, grouped by the kind of role.</p></div>
+            <div>{roleLinks.map((role) => <Link key={role.href} to={role.href}>{role.title}<ArrowUpRight className="link-arrow" size={14} aria-hidden="true" /></Link>)}</div>
+          </Reveal>
         </section>
 
         <section className="section project-section" id="projects">
@@ -151,28 +168,41 @@ export function HomePage() {
             <span className="project-year">ACTIVE PERSONAL PROJECT</span>
           </Reveal>
 
-          <div className="project-detail-grid">
-            <Reveal className="project-story">
-              <p className="project-lede">An independent civic-technology project that lets Zambales residents request documents, apply for programs, and report problems online, with a separate portal for local-government staff.</p>
-              <p>MunLink began as a three-person CSE 2 project during my third year. I handled development while my teammates supported testing and debugging. After the course, I continued maintaining and expanding it as a personal project, using AI assistance, documentation, and developer communities for implementation and validation.</p>
-              <div className="project-actions">
-                <a className="button primary-button" href={projectUrl} target="_blank" rel="noreferrer">Open demo <ArrowUpRight size={17} /></a>
-                <Link className="button text-button" to="/work/munlink">Case study <ArrowRight size={17} /></Link>
-              </div>
-            </Reveal>
-            <Reveal className="feature-list">
-              {munlinkFeatures.map((feature) => <div key={feature}><Check size={14} /><span>{feature}</span></div>)}
-            </Reveal>
-          </div>
-
-          <Reveal className="stack-row">
-            <span>BUILT WITH</span>
-            <div>{projectStack.map((technology) => <code key={technology}>{technology}</code>)}</div>
+          <Reveal className="project-story project-intro">
+            <p className="project-lede">An independent civic-technology project that lets Zambales residents request documents, apply for programs, and report problems online, with a separate portal for local-government staff.</p>
+            <div className="project-actions">
+              <a className="button primary-button" href={projectUrl} target="_blank" rel="noreferrer">Open demo <ArrowUpRight size={17} /></a>
+              <Link className="button text-button" to="/work/munlink">Case study <ArrowRight size={17} /></Link>
+            </div>
           </Reveal>
+
+          <details className="more project-more">
+            <MoreToggle show="Show features and tech stack" hide="Hide features and tech stack" />
+            <div className="more-body">
+              <div className="project-detail-grid">
+                <div className="project-story">
+                  <p>MunLink began as a three-person CSE 2 project during my third year. I handled development while my teammates supported testing and debugging. After the course, I continued maintaining and expanding it as a personal project, using AI assistance, documentation, and developer communities for implementation and validation.</p>
+                </div>
+                <div className="feature-list">
+                  {munlinkFeatures.map((feature) => <div key={feature}><Check size={14} /><span>{feature}</span></div>)}
+                </div>
+              </div>
+              <div className="stack-row">
+                <span>BUILT WITH</span>
+                <div>{projectStack.map((technology) => <code key={technology}>{technology}</code>)}</div>
+              </div>
+            </div>
+          </details>
 
           <Reveal className="disclaimer">
             <span>Project context</span>
             <p>The current demo is scoped to the 13 municipalities of Zambales, with Region 3 location data retained only for possible future expansion. MunLink is an independent learning project, not an official government service or an LGU deployment.</p>
+          </Reveal>
+
+          <Reveal className="also-built">
+            <div><span className="eyebrow">Also built</span><h3>Application Workspace</h3></div>
+            <p>A private tool inside this portfolio that turns approved facts into tailored CVs and resumes for each application. The public demo uses fictional data and makes no AI requests.</p>
+            <Link className="button text-button" to="/work/application-workspace">View demo <ArrowRight size={17} /></Link>
           </Reveal>
         </section>
 
