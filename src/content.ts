@@ -23,10 +23,10 @@ export const socialLinks = {
 } as const
 
 export const navigation = [
-  { number: '01', label: 'Credentials', href: '/#credentials' },
-  { number: '02', label: 'Experience', href: '/#experience' },
-  { number: '03', label: 'Skills', href: '/#skills' },
-  { number: '04', label: 'Projects', href: '/#projects' },
+  { number: '01', label: 'Experience', href: '/#experience' },
+  { number: '02', label: 'Skills', href: '/#skills' },
+  { number: '03', label: 'Projects', href: '/#projects' },
+  { number: '04', label: 'Credentials', href: '/#credentials' },
   { number: '05', label: 'About', href: '/#about' },
   { number: '06', label: 'Contact', href: '/#contact' },
 ]

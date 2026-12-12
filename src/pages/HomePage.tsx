@@ -81,31 +81,8 @@ export function HomePage() {
           </Reveal>
         </section>
 
-        <section className="section credentials-section" id="credentials" aria-label="Earned credentials">
-          <SectionHeading number="01" title="Earned credentials" description="Completed courses in data, AI, cybersecurity, and user experience." />
-          <div className="credential-list">
-            {credentials.map((credential) => (
-              <article className="credential-card" key={credential.title}>
-                <div className="credential-main">
-                  <span className="credential-type">{credential.type}</span>
-                  <h3>{credential.title}</h3>
-                  {credential.kicker && <p className="credential-course">{credential.kicker}</p>}
-                  <p className="credential-issuer">{credential.issuer}</p>
-                </div>
-                <div className="credential-meta">
-                  <span>Completed <time dateTime={credential.completed}>{credential.date}</time></span>
-                  <a className="credential-link" href={credential.credentialUrl} target="_blank" rel="noreferrer" aria-label={`View ${credential.title} certificate (PDF)`}>
-                    View certificate <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="credential-note">These are earned course-completion certificates. TESDA Microsoft courses do not confer Microsoft professional certification.</p>
-        </section>
-
         <section className="section experience-section" id="experience">
-          <Reveal><SectionHeading number="02" title="Experience" description="Early workplace experience in technical support and careful data handling." /></Reveal>
+          <Reveal><SectionHeading number="01" title="Experience" description="Early workplace experience in technical support and careful data handling." /></Reveal>
           <Reveal className="experience-item">
             <div className="experience-date"><span>{profile.experience.dates}<br />{profile.experience.duration}</span><b>SPES</b></div>
             <div className="experience-content">
@@ -134,7 +111,7 @@ export function HomePage() {
         </section>
 
         <section className="section skills-section" id="skills">
-          <Reveal><SectionHeading number="03" title="What I Work With" description="Tools used in projects, separated from areas I am still exploring." /></Reveal>
+          <Reveal><SectionHeading number="02" title="What I Work With" description="Tools used in projects, separated from areas I am still exploring." /></Reveal>
           <div className="skill-intro-grid">
             <Reveal><p className="large-copy">I build practical experience by developing features, connecting systems, and testing real workflows. Each project helps me deepen my understanding of the technologies I use.</p></Reveal>
             <Reveal className="skill-legend"><i /><span>Practical project experience</span></Reveal>
@@ -159,7 +136,7 @@ export function HomePage() {
         </section>
 
         <section className="section project-section" id="projects">
-          <Reveal><SectionHeading number="04" title="Selected Work" description="A collection of work and experiences that reflect my curiosity, learning, and growth." /></Reveal>
+          <Reveal><SectionHeading number="03" title="Selected Work" description="A collection of work and experiences that reflect my curiosity, learning, and growth." /></Reveal>
           <Reveal className="project-heading-row">
             <div>
               <span className="eyebrow">Academic origin / Personal project</span>
@@ -204,6 +181,29 @@ export function HomePage() {
             <p>A private tool inside this portfolio that turns approved facts into tailored CVs and resumes for each application. The public demo uses fictional data and makes no AI requests.</p>
             <Link className="button text-button" to="/work/application-workspace">View demo <ArrowRight size={17} /></Link>
           </Reveal>
+        </section>
+
+        <section className="section credentials-section" id="credentials" aria-label="Earned credentials">
+          <SectionHeading number="04" title="Earned credentials" description="Completed courses in data, AI, cybersecurity, and user experience." />
+          <div className="credential-list">
+            {credentials.map((credential) => (
+              <article className="credential-card" key={credential.title}>
+                <div className="credential-main">
+                  <span className="credential-type">{credential.type}</span>
+                  <h3>{credential.title}</h3>
+                  {credential.kicker && <p className="credential-course">{credential.kicker}</p>}
+                  <p className="credential-issuer">{credential.issuer}</p>
+                </div>
+                <div className="credential-meta">
+                  <span>Completed <time dateTime={credential.completed}>{credential.date}</time></span>
+                  <a className="credential-link" href={credential.credentialUrl} target="_blank" rel="noreferrer" aria-label={`View ${credential.title} certificate (PDF)`}>
+                    View certificate <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="credential-note">These are earned course-completion certificates. TESDA Microsoft courses do not confer Microsoft professional certification.</p>
         </section>
 
         <section className="section about-section" id="about">

@@ -16,11 +16,11 @@ type SearchCommand = {
 }
 
 const navigationCommands: SearchCommand[] = [
-  { label: 'Credentials', keywords: 'earned certificates learning courses', href: '/#credentials', kind: 'internal' },
   { label: 'Experience', keywords: 'work spes cisco', href: '/#experience', kind: 'internal' },
   { label: 'Skills', keywords: 'technical technologies stack', href: '/#skills', kind: 'internal' },
   { label: 'View Projects', keywords: 'work portfolio', href: '/#projects', kind: 'internal' },
   { label: 'MunLink', keywords: 'project case study civic technology react flask postgresql', href: '/work/munlink', kind: 'internal' },
+  { label: 'Credentials', keywords: 'earned certificates learning courses', href: '/#credentials', kind: 'internal' },
   { label: 'About Me', keywords: 'profile biography', href: '/#about', kind: 'internal' },
   { label: 'Contact Me', keywords: 'connect opportunities', href: '/#contact', kind: 'internal' },
 ]
