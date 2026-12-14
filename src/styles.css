@@ -220,7 +220,13 @@ kbd { font: 400 12px var(--font-mono); border: 1px solid var(--line); background
 .credential-main > p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .credential-main .credential-course { margin-bottom: 6px; font-size: 13px; }
 .credential-main .credential-issuer { color: var(--ink); }
-.credential-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; }
+.credential-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 16px; color: var(--muted); font-size: 13px; }
+.credential-meta .credential-link { justify-self: end; justify-content: space-between; min-width: 184px; }
+.credential-card { container-type: inline-size; }
+@container (max-width: 400px) {
+  .credential-meta { grid-template-columns: 1fr; }
+  .credential-meta .credential-link { justify-self: stretch; min-width: 0; }
+}
 .credential-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--ink); font-size: 14px; font-weight: 650; transition: color .2s, border-color .2s; }
 .credential-link:hover { color: var(--accent); border-color: var(--accent); }
 .credentials-section .credential-note { display: block; max-width: none; margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
@@ -452,7 +458,7 @@ kbd { font: 400 12px var(--font-mono); border: 1px solid var(--line); background
   .experience-content { grid-template-columns: 1fr; }
   .responsibility-grid { grid-column: 1; grid-row: auto; }
   .credential-card { grid-template-columns: 38px 1fr; }
-  .credential-meta { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; text-align: left; }
+  .credential-meta { text-align: left; }
   .credential-link { margin: 0; }
   .about-layout { grid-template-columns: 1fr; }
   .about-lede, .about-copy { grid-column: 1; }
